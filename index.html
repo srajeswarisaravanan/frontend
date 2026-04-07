@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #010306;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .container {
+            width: 90%;
+            margin: auto;
+            background: rgb(182, 171, 171);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        select,
+        input {
+            padding: 8px;
+            margin: 10px 5px;
+        }
+
+        button {
+            padding: 8px 15px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid #ccc;
+        }
+
+        th,
+        td {
+            padding: 10px;
+            text-align: center;
+        }
+
+        .total-section {
+            margin-top: 20px;
+            text-align: left;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Movie Ticket Booking System</h2>
+        <label for="">Movie</label>
+        <select name="" id="movie">
+            <option value="">Select The Movie</option>
+            <option value="Vikram">Vikram</option>
+            <option value="Avengers">Avengers</option>
+            <option value="Jailer">Jailer</option>
+            <option value="Leo">Leo</option>
+        </select>
+        <label for="">Show Time</label>
+        <select name="" id="time">
+            <option value="">Select The Timing</option>
+            <option value="10:00 Am">10:00 Am</option>
+            <option value="01:00 Pm">01:00 Pm</option>
+            <option value="04:00 Pm">04:00 Pm</option>
+            <option value="07:00 Pm">07:00 Pm</option>
+        </select>
+        <label for="">Tickets</label>
+        <input type="number" name="" id="count">
+        <button onclick="myfun()">Add Booking</button>
+        <table id="ticket booking">
+            <tr>
+                <th>movie</th>
+                <th>time</th>
+                <th>tickets</th>
+                <th>total amount (₹)</th>
+            </tr>
+            <tbody></tbody>
+        </table>
+        <div class="total-section">
+            <p>Total: ₹ <span id="Total1">0</span></p>
+            <p>GST (18%): ₹ <span id="gst1">0</span></p>
+            <p> Total Amount: ₹ <span id="Total Amounts">0</span></p>
+        </div>
+        <div id="output">
+        </div>
+    </div>
+</body>
+<script>
+    function myfun() {
+        let movie = document.getElementById("movie").value
+        let time = document.getElementById("time").value
+       let count = document.getElementById("count").value
+       let output = document.getElementById("output")
+        let total = count * 200
+        let gst = total * 0.18
+        let sum = total + gst
+       document.getElementById("Total1").innerHTML=total
+       document.getElementById("gst1").innerHTML=gst
+       document.getElementById("Total Amounts").innerHTML=sum
+
+        output.innerHTML = movie + " " + time + " " + sum
+        const table = document.getElementById("ticket booking").getElementsByTagName("tbody")[0];
+        const newRow = table.insertRow();
+
+        newRow.insertCell(0).innerText = movie;
+        newRow.insertCell(1).innerText = time;
+        newRow.insertCell(2).innerText = count;
+        newRow.insertCell(3).innerText = sum;
+      
+
+
+
+    }
+</script>
+
+</html>
